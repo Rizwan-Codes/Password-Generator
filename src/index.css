@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.primary-bg-color {
+    @apply bg-[#080B09];
+}
