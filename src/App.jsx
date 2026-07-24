@@ -1,11 +1,33 @@
 import ToggleButton from "./Togglebutton"
-import { useState } from "react"
+import { use, useState } from "react"
 
 
 
 function App() {
 
-  
+  const [InputValue, setInputValue] = useState("");
+  const [RangeValue, setRangeValue] = useState(0);
+  const [GeneratedPass, setGeneratedPass] = useState("");
+
+  const passString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+
+  const PassGenerator = (e) => {
+    const newValue = e.target.value;
+    setRangeValue(newValue);
+   
+    let pass = "";
+
+    for (let i = 0; i < RangeValue; i++) {
+      const index = Math.floor(Math.random() * passString.length);
+      pass += passString.charAt(index);
+    }
+
+    setGeneratedPass(pass);
+    console.log(GeneratedPass);
+    // console.log(InputValue);
+  }
+
 
   return (
     <div className="flex flex-col gap-2 items-center justify-center h-screen">
@@ -16,8 +38,10 @@ function App() {
         <div>
           <input
             type="text"
+            value={InputValue}
             placeholder="No Character Sets Selected"
-            className="w-50"
+            className="w-50 outline-none"
+            readOnly
           />
         </div>
         {/* Password Difficulty */}
@@ -30,18 +54,22 @@ function App() {
           </div>
           <div>
             <span></span>
-
           </div>
         </div>
         {/* password range */}
         <div>
-          <div>
+          <div className="flex items-center justify-between">
             <span>Length</span>
+            <span>{RangeValue}</span>
           </div>
           <div>
             <input
               type="range"
               className="w-full"
+              min={4}
+              max={24}
+              value={RangeValue}
+              onChange={PassGenerator}
             />
           </div>
           <div className="flex items-center justify-between">
@@ -57,19 +85,19 @@ function App() {
             <input type="checkbox" className="" />
           </div>
         </div>
-         <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between">
           <span>Lowercase a-z </span>
           <div>
             <input type="checkbox" className="" />
           </div>
         </div>
-         <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between">
           <span>Numbers 0-9</span>
           <div>
             <input type="checkbox" className="" />
           </div>
         </div>
-         <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between">
           <span>Symbols !@#$</span>
           <div>
             <input type="checkbox" className="" />
