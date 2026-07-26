@@ -3,3 +3,14 @@
 .primary-bg-color {
     @apply bg-[#080B09];
 }
+.secondary-bg{
+    @apply bg-[#292929];
+}
+.primary-text{
+    @apply text-[#00e87a];
+}
+
+
+body{
+    background-color: #080B09;
+}
